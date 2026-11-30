@@ -1,3 +1,6 @@
+import java.util.ArrayList;
+import java.util.Arrays;
+
 /******************************************************************************
  *  BruteCollinearPoints.java                         *** STUDENT FILE ***
  *
@@ -31,6 +34,7 @@
 public class BruteCollinearPoints {
 
     // TODO: add your instance variables here
+    private ArrayList<LineSegment> segmentList;
 
     /**
      * Finds all line segments containing 4 points.
@@ -41,6 +45,44 @@ public class BruteCollinearPoints {
      */
     public BruteCollinearPoints(Point[] points) {
         // TODO
+        if (points == null) {
+            throw new IllegalArgumentException();
+        }
+        for (int i = 0; i < points.length; i++) {
+            if (points[i] == null) {
+                throw new IllegalArgumentException();
+            }
+        }
+
+        Point[] copy = new Point[points.length];
+        for (int i = 0; i < points.length; i++) {
+            copy[i] = points[i];
+        }
+        Arrays.sort(copy);
+
+        for (int i = 0; i < copy.length - 1; i++) {
+            if (copy[i].compareTo(copy[i + 1]) == 0) {
+                throw new IllegalArgumentException();
+            }
+        }
+
+        segmentList = new ArrayList<LineSegment>();
+        for (int i = 0; i < copy.length; i++) {
+            for (int j = i + 1; j < copy.length; j++) {
+                double s1 = copy[i].slopeTo(copy[j]);
+                for (int k = j + 1; k < copy.length; k++) {
+                    double s2 = copy[i].slopeTo(copy[k]);
+                    if (s1 == s2) {
+                        for (int l = k + 1; l < copy.length; l++) {
+                            double s3 = copy[i].slopeTo(copy[l]);
+                            if (s1 == s3) {
+                                segmentList.add(new LineSegment(copy[i], copy[l]));
+                            }
+                        }
+                    }
+                }
+            }
+        }
     }
 
     /**
@@ -48,7 +90,7 @@ public class BruteCollinearPoints {
      */
     public int numberOfSegments() {
         // TODO: replace this line with your code
-        return 0;
+        return segmentList.size();
     }
 
     /**
@@ -56,6 +98,10 @@ public class BruteCollinearPoints {
      */
     public LineSegment[] segments() {
         // TODO: replace this line with your code
-        return new LineSegment[0];
+        LineSegment[] result = new LineSegment[segmentList.size()];
+        for (int i = 0; i < segmentList.size(); i++) {
+            result[i] = segmentList.get(i);
+        }
+        return result;
     }
 }
