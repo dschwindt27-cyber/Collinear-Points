@@ -41,7 +41,7 @@ public class BruteCollinearPoints {
      *
      * @param  points the array of points
      * @throws IllegalArgumentException if points is null, contains null,
-     *         or contains a repeated point
+     *        or contains a repeated point
      */
     public BruteCollinearPoints(Point[] points) {
         // TODO
@@ -54,10 +54,7 @@ public class BruteCollinearPoints {
             }
         }
 
-        Point[] copy = new Point[points.length];
-        for (int i = 0; i < points.length; i++) {
-            copy[i] = points[i];
-        }
+        Point[] copy = points.clone();
         Arrays.sort(copy);
 
         for (int i = 0; i < copy.length - 1; i++) {
