@@ -28,7 +28,7 @@ import java.util.Arrays;
  *  - Space proportional to n plus the number of segments returned.
  *
  *  You may only use these methods on Point: compareTo(), slopeTo(),
- *  slopeOrder(), and toString(). You may use java.util.Arrays and
+ *  slopeOrder(), and toString().  You may use java.util.Arrays and
  *  java.util.ArrayList.
  ******************************************************************************/
 public class BruteCollinearPoints {

@@ -54,7 +54,7 @@ public class FastCollinearPoints {
      *
      * @param  points the array of points
      * @throws IllegalArgumentException if points is null, contains null,
-     *         or contains a repeated point
+     *        or contains a repeated point
      */
     public FastCollinearPoints(Point[] points) {
         // TODO
@@ -80,11 +80,14 @@ public class FastCollinearPoints {
         Point[] bySlope = new Point[copy.length];
         for (int i = 0; i < copy.length; i++) {
             Point p = copy[i];
-            for (int m = 0; m < copy.length; m++) {
-                bySlope[m] = copy[m];
-            }
+            bySlope = points.clone();
+            Arrays.sort(bySlope);
             Arrays.sort(bySlope, p.slopeOrder());
-
+            /*
+            for (int u = 0; u < bySlope.length; u++){
+                System.out.println(p.slopeTo(bySlope[u]));
+            }
+            */
             int j = 1;
             while (j < bySlope.length) {
                 double slope = p.slopeTo(bySlope[j]);

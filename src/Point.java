@@ -79,7 +79,7 @@ public class Point implements Comparable<Point> {
      *
      * @param  that the other point
      * @return the value <tt>0</tt> if this point is equal to the argument
-     *         point (x0 = x1 and y0 = y1);
+     *        point (x0 = x1 and y0 = y1);
      *         a negative integer if this point is less than the argument
      *         point; and a positive integer if this point is greater than the
      *         argument point
